@@ -3,6 +3,87 @@
 def L(x1,y1,x2,y2):
     return ((x1-x2)**2+(y1-y2)**2)**0.5
 
+namespace assignment;
+
+/// <summary>Проверьте ход фигуры на пустой шахматной доске.</summary>
+     public static class Cond1ChessValidator
+    {
+        public static bool IsValidMove(string piece, string from, string to)
+        {
+
+
+            if (piece == "слон")
+            {
+                return IsValidMoveToDiagonal(from, to);
+            }
+
+            if (piece == "ферзь")
+            {
+                return IsValidMoveToHeightOrWidth(from, to) || IsValidMoveToDiagonal(from, to);
+            }
+
+            if (piece == "ладья")
+            {
+                return IsValidMoveToHeightOrWidth(from, to);
+            }
+
+            if (piece == "конь")
+            {
+                return IsValidMoveFromKnight(from, to);
+            }
+
+            else
+            {
+                return IsValidMoveFromKing(from, to);
+            }
+        }
+
+
+        public static bool IsValidMoveToDiagonal(string from, string to)
+        {
+            string lettersInChessBoard = "abcdefgh";
+
+            if (Math.Abs(int.Parse(from[1].ToString()) - int.Parse(to[1].ToString())) == Math.Abs(lettersInChessBoard.IndexOf(to[0]) - lettersInChessBoard.IndexOf(from[0])))
+            {
+                return true;
+            }
+            return false;
+
+        }
+
+        public static bool IsValidMoveToHeightOrWidth(string from, string to)
+        {
+            if ((to[1] == from[1] || from[0] == to[0]))
+            {
+                return true;
+            }
+            return false;
+        }
+
+        public static bool IsValidMoveFromKing(string from, string to)
+        {
+            if ((IsValidMoveToDiagonal(from, to) || IsValidMoveToHeightOrWidth(from, to)) && Math.Abs(int.Parse(to[1].ToString()) - int.Parse(from[1].ToString())) == 1)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public static bool IsValidMoveFromKnight(string from, string to)
+        {
+            string lettersInChessBoard = "abcdefgh";
+            int countSquareForMoveKnight = 3;
+            if ((Math.Abs(lettersInChessBoard.IndexOf(to[0]) - lettersInChessBoard.IndexOf(from[0])) + int.Parse(from[1].ToString()) - int.Parse(to[1].ToString()) == countSquareForMoveKnight) && !IsValidMoveFromKing(from, to))
+            {
+                return true;
+            }
+            return false;
+        }
+    }
+ 
+
+    
 #
 # # f = open("27_A_29357.txt")
 # # arr1 = []
